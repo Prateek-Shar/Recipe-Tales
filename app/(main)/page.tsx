@@ -84,7 +84,7 @@ export default function Home() {
 
     else {
       setToggle(false)
-      // console.info("Running on production address")
+      console.info("Running on production address")
     }
 
   } , [])
