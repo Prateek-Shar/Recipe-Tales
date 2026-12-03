@@ -26,6 +26,9 @@ export default function Home() {
   const current_address = process.env.NEXT_PUBLIC_ADDRESS;
   const production_address = process.env.NEXT_PUBLIC_PRODUCTION_ADDRESS;
 
+  // console.info("current_address : " , current_address)
+  // console.info("production_address : " , production_address)  
+
   const handleAlert = () => {
     setRenderMsgDiv(true)
 
@@ -77,14 +80,14 @@ export default function Home() {
 
   useEffect(() => {
 
-    if(current_address === production_address) {
-      setToggle(false)
-      console.info("Running on production address")
+    if(current_address != production_address) {
+      setToggle(true)
+      console.info("Running on local address")
     }
 
     else {
-      setToggle(true)
-      console.info("Running on local address")
+      setToggle(false)
+      console.info("Running on production address")
     }
 
   } , [])
