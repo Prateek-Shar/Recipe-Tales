@@ -63,7 +63,7 @@ export default function Home() {
 
 
   const sendRandomRecipe = async() => {
-    const res = await fetch(`${add}/api/add_demo_recipe` , {
+    const res = await fetch(`${current_address}/api/add_demo_recipe` , {
       method : "POST"
     })
 
