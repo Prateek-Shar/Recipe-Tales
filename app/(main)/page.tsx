@@ -23,8 +23,8 @@ export default function Home() {
 
   const subscribeText = useRef<HTMLInputElement>(null)
 
-  const add = process.env.NEXT_PUBLIC_LOCAL_ADDRESS;
-  const local_add = process.env.NEXT_PUBLIC_LOCAL_ADDRESS
+  const current_address = process.env.NEXT_PUBLIC_ADDRESS;
+  const production_address = process.env.NEXT_PUBLIC_PRODUCTION_ADDRESS;
 
   const handleAlert = () => {
     setRenderMsgDiv(true)
@@ -77,14 +77,14 @@ export default function Home() {
 
   useEffect(() => {
 
-    if(add == local_add) {
-      setToggle(true)
-      console.info("Running on local address")
+    if(current_address === production_address) {
+      setToggle(false)
+      console.info("Running on production address")
     }
 
     else {
-      setToggle(false)
-      console.info("Running on production address")
+      setToggle(true)
+      console.info("Running on local address")
     }
 
   } , [])
