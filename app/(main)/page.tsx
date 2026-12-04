@@ -97,7 +97,7 @@ export default function Home() {
 
     <div className="flex flex-col mm:relative">
 
-      <div className="xl:w-full mm:w-screen bg-[url(/Images/banner_img.png)] xl:h-[600px] bg-cover bg-no-repeat py-1">
+      <div className="xl:w-full mm:w-screen min-h-dvh bg-[url(/Images/banner_img.png)] bg-cover bg-no-repeat py-1 flex flex-col items-start">
 
         <Main_Heading />  
 

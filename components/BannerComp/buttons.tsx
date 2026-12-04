@@ -9,12 +9,11 @@ const Buttons = () => {
     }
 
     return (
-        <div className="xl:w-[20%] mm:w-[90%] flex items-center bg-amber-8060 xl:ml-115 mm:my-10 mt-10">
+        <div className="flex mt-10 xl:ml-121 mm:ml-10">
 
-            <button className="w-[40%] relative xl:ml-6 mm:ml-2 cursor-pointer" onClick={render_all_recipe}>
-                <div className="w-full border-2 border-[#16a34a] rounded-full bg-white p-5" />
-                <div className="w-[94%] absolute bg-[#16a34a] rounded-full top-1 left-1 p-1.5 flex justify-center">
-                    <p className="text-white font-Poppins cursor-pointer">Browse</p>  
+            <button className="flex cursor-pointer border-2 border-[#16a34a] rounded-full p-0.5" onClick={render_all_recipe}>
+                <div className="flex bg-[#16a34a] rounded-full justify-center">
+                    <p className="text-white font-Poppins cursor-pointer px-6 py-1">Browse</p>   
                 </div>
             </button>
 

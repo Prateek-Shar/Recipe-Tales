@@ -3,12 +3,12 @@ const Main_Heading = () => {
     return (
         <>
 
-            <div className="xl:w-[30%] mm:w-[90%] xl:ml-120 mm:ml-0 xl:mt-30 mm:mt-10 p-1">
-                <p className="xl:text-6xl mm:text-4xl font-Capra">Discover Delicious Recipes</p>
+            <div className="xl:w-[40%] mm:w-[90%] mr-3 xl:mt-50 mm:mt-10 p-1 xl:ml-120 mm:ml-10">
+                <span className="xl:text-6xl mm:text-4xl font-Capra">Discover Your Next Favourite Recipe</span>
             </div>
 
-            <div className="xl:w-[30%] mm:w-[90%] p-2 mt-10 xl:ml-120 mm:ml-0">
-                <p className="font-Poppins">Find inspiration for your next meal with our collection of tasty recipes</p>
+            <div className="flex p-2 mt-10 xl:ml-120 mm:ml-10">
+                <p className="font-Poppins">Explore delicious recipes, discover new flavours, and make every meal memorable.</p>
             </div>
 
         </>
