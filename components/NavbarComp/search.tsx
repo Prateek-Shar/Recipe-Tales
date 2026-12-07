@@ -50,7 +50,7 @@ const SearchBar = () => {
     
     const Search = async () => {
 
-        const api_db = process.env.NEXT_PUBLIC_SEARCH_API;
+        const api_db = process.env.NEXT_PUBLIC_SEARCH_BY_STRING_API;
         const sv = searchBox.current?.value.trim();  
 
         if(!sv) {
@@ -80,6 +80,7 @@ const SearchBar = () => {
             
             if(!response.ok) {
                 console.error("No Meals Found")
+                return;
             }
 
             const data = await response.json()
