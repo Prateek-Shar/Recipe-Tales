@@ -136,15 +136,10 @@ export default function Home() {
 
           {renderMsgDiv && (
             <div className="w-full flex justify-center items-center fixed mm:top-2">
-              <div className="xl:w-[8%] mm:w-[38%] ml:w-[35%] bg-[#f2f1ff] flex p-2 border-2 border-[#eeeeee] rounded-2xl">
-                  <div className="w-[10%] flex items-center">
-                      <Image src={Check} width={50} height={50} alt="Check Image"/>
-                  </div>
-
-                  <div className="w-full flex items-center ml-2">
-                      <p className="font-Poppins text-blue-400">Link Coppied</p>
-                  </div>
-              </div>
+              <div className="bg-[#f2f1ff] flex p-2 border-2 border-[#eeeeee] rounded-2xl items-center">
+                  <Image src={Check} className="w-4" alt="Check Image"/>
+                  <p className="font-Poppins text-blue-400 pl-2">Link Coppied</p>
+                </div>
             </div>
           )}
           
