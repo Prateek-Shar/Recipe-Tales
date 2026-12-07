@@ -8,10 +8,10 @@ import close from "@/public/Images/close.png";
 import add from "@/public/Images/add.png";
 import { useState , useEffect } from "react";
 import "@/app/globals.css"
-import { InboxOutlined } from '@ant-design/icons';
-import type { UploadProps } from 'antd';
-import { message, Upload } from 'antd';
-import cloudinary from "@/middleware/cloudinary_connect";
+// import { InboxOutlined } from '@ant-design/icons';
+// import type { UploadProps } from 'antd';
+// import { message, Upload } from 'antd';
+// import cloudinary from "@/middleware/cloudinary_connect";
 
 
 
@@ -26,7 +26,7 @@ interface form_data {
     Tags : string[]
 }
 
-const { Dragger } = Upload;
+// const { Dragger } = Upload;
 
 const Page = () =>  {
 
@@ -173,30 +173,30 @@ const Page = () =>  {
         setTagsPlaceholder("E.g., Italian, Dessert, Quick Meals, Vegan");
     }
 
-    const [messageApi, contextHolder] = message.useMessage();
+    // const [messageApi, contextHolder] = message.useMessage();
 
-    const props: UploadProps = {
-      name: 'file',
-      multiple: true,
-      action: cloudinary.uploader("@public/images/demo.png" , {
-        resource_type : image,
-      }),
-      onChange(info) {
-        const { status } = info.file;
-        if (status !== 'uploading') {
-          console.log(info.file, info.fileList);
-        }
-        if (status === 'done') {
-          messageApi.success(`${info.file.name} file uploaded successfully.`);
-        }
-        if (status === 'error') {
-          messageApi.error(`${info.file.name} file upload failed.`);
-        }
-      },
-      onDrop(e) {
-        console.log('Dropped files', e.dataTransfer.files);
-      },
-    };
+    // const props: UploadProps = {
+    //   name: 'file',
+    //   multiple: true,
+    //   action: cloudinary.uploader("@public/images/demo.png" , {
+    //     resource_type : image,
+    //   }),
+    //   onChange(info) {
+    //     const { status } = info.file;
+    //     if (status !== 'uploading') {
+    //       console.log(info.file, info.fileList);
+    //     }
+    //     if (status === 'done') {
+    //       messageApi.success(`${info.file.name} file uploaded successfully.`);
+    //     }
+    //     if (status === 'error') {
+    //       messageApi.error(`${info.file.name} file upload failed.`);
+    //     }
+    //   },
+    //   onDrop(e) {
+    //     console.log('Dropped files', e.dataTransfer.files);
+    //   },
+    // };
     
     return (
 
@@ -297,7 +297,7 @@ const Page = () =>  {
 
                 </div>                
 
-                {contextHolder}
+                {/* {contextHolder}
                 <Dragger {...props}>
                     <p className="ant-upload-drag-icon">
                     <InboxOutlined />
@@ -307,7 +307,7 @@ const Page = () =>  {
                     Support for a single or bulk upload. Strictly prohibited from uploading company data or
                     other banned files.
                     </p>
-                </Dragger>
+                </Dragger> */}
 
                 <div className="xl:w-[60%] mm:w-[90%] bg-white flex flex-col mt-10 border-2 xl:px-10 xl:py-5 mm:py-2 mm:px-3 border-[#e7e1da] rounded-[10px]">
                     
