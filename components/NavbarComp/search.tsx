@@ -126,7 +126,7 @@ const SearchBar = () => {
 
 
     const handleClickToRecipeDet = (value : string , id : string) => {
-        router.push(`/recipe/${value}?id=${id}`)
+        router.push(`/recipe/${value}?Meal_id=${id}`)
     }
 
 
