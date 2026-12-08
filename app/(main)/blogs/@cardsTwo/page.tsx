@@ -247,14 +247,9 @@ const CardsTwo = ({OnBack} : route) => {
 
                         <div className="w-full flex justify-center xl:mt-30 mm:mt-10">
 
-                            <button className="xl:w-[15%] mm:w-[80%] bg-[#ca6441] rounded-2xl flex" onClick={handleClickToMoreRecipes}>
-                                <div className="w-[10%] ml-2 flex justify-center items-center">
-                                    <Image src={exp_recipe} alt="Explore Recipe" width={100} height={100} />
-                                </div>
-
-                                <div className="w-[88%] ml-2 p-3">
-                                    <div className="text-[16px] font-Poppins text-white">Explore More Recipes</div>
-                                </div>  
+                            <button className="flex bg-[#ca6441] rounded-2xl items-center p-3" onClick={handleClickToMoreRecipes}>
+                                <Image src={exp_recipe} alt="Explore Recipe" className="w-7" />
+                                <div className="text-[16px] font-Poppins text-white pl-2">Explore More Recipes</div>
                             </button>
 
                         </div>
