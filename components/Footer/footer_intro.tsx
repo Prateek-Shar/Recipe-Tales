@@ -11,18 +11,13 @@ const Footer_Intro = () => {
         
         <div className="xl:w-[30%] mm:w-full flex flex-col">
 
-            <div className="w-full flex">
-                <div className="xl:w-[8%] mm:w-[15%] xl:p-1 mm:p-2">
-                    <Image src={navbar_logo} alt="Logo Image" />
-                </div>
-
-                <div className="xl:w-[70%] mm:w-[80%] flex items-center">
-                    <p className="pl-2 font-Capra text-[#d9d9d9] text-2xl">TastyTales</p>
-                </div>
+            <div className="flex items-center">
+                <Image src={navbar_logo} alt="Logo Image" className="w-9" />
+                <p className="pl-2 font-Capra text-[#d9d9d9] text-2xl">TastyTales</p>
             </div>
 
-            <div className="w-full p-1 mt-7">
-                <p className="font-Poppins text-[#6a7282]">Bringing delicious recipes to your kitchen. Our mission is to inspire home cooks of all levels</p>
+            <div className="flex mt-7">
+                <p className="font-Poppins text-[#6a7282] px-1">Bringing delicious recipes to your kitchen. Our mission is to inspire home cooks of all levels</p>
             </div>
 
         </div>
