@@ -20,7 +20,7 @@ export const GET = async(req : Request) => {
         const meal_det = await fetch(`${uri}${id}`);
 
         const data = await meal_det.json();
-        console.log("data : " , data)
+        // console.log("data : " , data)
 
         // console.info("Meal : "  , meal_det)
 

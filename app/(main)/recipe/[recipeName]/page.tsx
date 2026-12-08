@@ -93,6 +93,9 @@ const Recipe = () => {
             console.log("Response failed");
         }
 
+        const data = await res.json()
+
+        setRating(data.result.Counter)
         setRawHeart(false)
         setFilledHeart(true)
     }
@@ -109,7 +112,7 @@ const Recipe = () => {
         }
 
         const data = await res.json()
-        setRating(data.result.Counter)
+        setRating(data.result.Counter || 0)
     }
 
 
@@ -198,7 +201,7 @@ const Recipe = () => {
 
                 <div className='w-full flex justify-between'>
                     <div className='flex items-center xl:mt-0 mm:mt-2'>
-                        <Image src={snap} alt="Ingredients" className="object-contain xl:w-[10%] mm:w-[12%] p-1 xl:ml-0" />
+                        <Image src={snap} alt="Ingredients" className="object-contain xl:w-[13%] mm:w-[12%] p-1 xl:ml-0" />
                         <p className="xl:text-4xl mm:text-2xl font-Capra mm:ml-1 xl:ml-1">Snaps</p>
                     </div>
 

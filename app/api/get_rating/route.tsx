@@ -17,13 +17,13 @@ export const GET = async(req : Request) => {
             })
         }
 
-        const check = await sch.findOne({"Recipe_id" : id}).select("-_id -Recipe_name -__v");
+        const check = await sch.findOne({"Recipe_id" : id}).select("-_id -Recipe_name -__v -Recipe_id");
 
         // console.log(`DB response : ${check}`);
 
         if(!check) {
             return new Response(JSON.stringify({result : 0 , message : "No such recipe found"}) , {
-                status : 200
+                status : 404
             })
         }
 

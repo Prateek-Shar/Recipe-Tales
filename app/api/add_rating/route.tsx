@@ -19,14 +19,15 @@ export const POST = async(request : Request) => {
         }
 
         const check = await Liked.findOne({"Recipe_id" : meal_id});
-
+ 
         if(!check) {
-            const data = await Liked.create({"Recipe_id" : meal_id , "Counter" : 1})
+            await Liked.create({"Recipe_id" : meal_id , "Counter" : 1})
             return new Response(JSON.stringify({"message" : "New Entry"}) , {status : 200})
         }
       
-        await Liked.findOneAndUpdate({"Recipe_id" : meal_id} , {$inc : {Counter : 1}}, {new : true})        
-        return new Response(JSON.stringify({message : "Recipe counter incremented"}) , {status : 200})
+        const data = await Liked.findOneAndUpdate({"Recipe_id" : meal_id} , {$inc : {Counter : 1}}, {new : true}).select("Counter")     
+        console.log("Counter : " , data)
+        return new Response(JSON.stringify({message : "Recipe counter incremented" , result : data}) , {status : 200})
     
     }
 
