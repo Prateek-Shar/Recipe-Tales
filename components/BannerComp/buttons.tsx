@@ -11,8 +11,8 @@ const Buttons = () => {
     return (
         <div className="flex mt-10 xl:ml-121 mm:ml-10">
 
-            <button className="flex cursor-pointer border-2 border-[#16a34a] rounded-full p-0.5" onClick={render_all_recipe}>
-                <div className="flex bg-[#16a34a] rounded-full justify-center">
+            <button className="flex cursor-pointer border-2 xl:border-[#16a34a] mm:border-[#B85C38] rounded-full p-0.5" onClick={render_all_recipe}>
+                <div className="flex xl:bg-[#16a34a] mm:bg-[#B85C38] rounded-full justify-center">
                     <p className="text-white font-Poppins cursor-pointer px-6 py-1">Browse</p>   
                 </div>
             </button>

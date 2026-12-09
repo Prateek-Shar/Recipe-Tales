@@ -114,9 +114,9 @@ const Category_recipe = () => {
     } ,[count])
 
     return (
-        <div className="min-h-screen">
+        <div className="">
         
-        <div className="xl:w-full mm:w-screen bg-[url(/Images/banner_img.png)] xl:h-[500px] bg-cover bg-no-repeat py-1 flex justify-evenly items-center flex-col ">
+        <div className="xl:w-full mm:w-screen bg-[url(/Images/banner_img.png)] xl:h-[420px] mm:h-80 bg-cover bg-no-repeat py-1 flex justify-evenly items-center flex-col ">
 
             <div className="w-full flex justify-center items-center xl:mt-0 mm:mt-8">
                 <p className="text-3xl font-Capra">{category} Recipes</p>
@@ -128,12 +128,12 @@ const Category_recipe = () => {
                 </div>
             </div>
 
-            <div className="w-full xl:flex mm:hidden justify-center items-center">
+            {/* <div className="w-full xl:flex mm:hidden justify-center items-center">
                 <div className="xl:w-[30%] mm:w-[80%] flex xl:justify-between mm:justify-center xl:my-0 mm:my-4">
                 <p className="flex font-Mogra xl:text-2xl mm:text-[18px]">{count} Recipes</p>
                 <p className="xl:flex mm:hidden font-Mogra text-[20px]">Communtiy Favourites</p>
                 </div>
-            </div>
+            </div> */}
 
         </div>
 
@@ -166,14 +166,10 @@ const Category_recipe = () => {
 
                     <div className="w-full mt-10 flex flex-col justify-center items-center">
                         <p className="font-Poppins text-[16px]">Can't find what you are looking for?</p> 
-                        <button className="xl:w-[13%] mm:w-[65%] bg-[#ca6441] rounded-2xl flex mt-5" onClick={handleClickToMoreRecipes}>
-                            <div className="w-[10%] ml-2 flex justify-center items-center">
-                                <Image src={exp_recipe} alt="Explore Recipe" width={100} height={100} />
-                            </div>
+                        <button className="bg-[#ca6441] rounded-2xl flex items-center mt-5 p-2" onClick={handleClickToMoreRecipes}>
+                            <Image src={exp_recipe} alt="Explore Recipe" className="w-8" />
 
-                            <div className="w-[88%] ml-2 p-3">
-                                <div className="text-[16px] font-Poppins text-white">Explore More Recipes</div>
-                            </div>  
+                            <div className="text-[16px] font-Poppins text-white ml-2">Explore More Recipes</div>
                         </button>
                     </div>
                 </div>
