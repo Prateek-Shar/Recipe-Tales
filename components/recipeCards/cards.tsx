@@ -137,18 +137,14 @@ const RecipeCards:React.FC<info> = ({setMsgDiv}) => {
 
 
                     <div className="w-[98%] flex justify-between mt-8 mb-0.5 ml-0.5">
-                        <div className="xl:w-[30%] mm:w-[42%] flex hover:cursor-pointer hover:bg-[#f2f1ff] rounded-[20px]" onClick={ () => {handleToRecipe(rm.strMeal , rm.idMeal); } }>
-                            <div className="w-[70%] flex items-center ml-2">
-                                <p className="text-[14px] font-Poppins">View Recipe</p>
-                            </div>
+                        <div className="xl:w-[32%] mm:w-[42%] flex hover:cursor-pointer hover:bg-[#f2f1ff] rounded-[20px] items-center px-2" onClick={ () => {handleToRecipe(rm.strMeal , rm.idMeal); } }>
+                            <p className="text-[14px] font-Poppins">View Recipe</p>
 
-                            <div className="w-[10%] flex items-center">
-                                <Image src={next} alt="next page" />
-                            </div>
+                            <Image src={next} alt="next page" className="w-3.5 ml-2" />
                         </div>
 
-                        <div className="xl:w-[8%] mm:w-[10%] bg-[#f4faeb] rounded-full p-2 shadow-2xs mr-2 hover:cursor-pointer" onClick={ ()=> {handleCopy(rm.strMeal , rm.idMeal) , setMsgDiv()} }>
-                            <Image src={share} alt="share" />
+                        <div className="xl:w-[8%] mm:w-[10%] rounded-full p-2 shadow-2xl mr-2 hover:cursor-pointer" onClick={ ()=> {handleCopy(rm.strMeal , rm.idMeal) , setMsgDiv()} }>
+                            <Image src={share} alt="share" title="Share"/>
                         </div>
                     </div>
                 </div>
@@ -181,19 +177,15 @@ const RecipeCards:React.FC<info> = ({setMsgDiv}) => {
                     </div>
 
                     <div className="w-[98%] flex justify-between mt-8 mb-0.5 ml-0.5" >
-                        <div className="xl:w-[30%] mm:w-[42%] flex hover:cursor-pointer hover:bg-[#f2f1ff] rounded-[20px]" onClick={ ()=>{handleToRecipe(rm.strMeal , rm.idMeal)} }>
-                            <div className="w-[70%] flex items-center ml-2">
-                                <p className="text-[14px] font-Poppins">View Recipe</p>
-                            </div>
+                        <div className="xl:w-[32%] mm:w-[42%] flex items-center px-2 hover:cursor-pointer hover:bg-[#f2f1ff] rounded-[20px]" onClick={ ()=>{handleToRecipe(rm.strMeal , rm.idMeal)} }>
+                            <p className="text-[14px] font-Poppins">View Recipe</p>
 
-                            <div className="w-[10%] flex items-center">
-                                <Image src={next} alt="next page" />
-                            </div>
+                            <Image src={next} alt="next page" className="w-3.5 ml-2" />
                         </div>
 
-                        <div className="xl:w-[8%] mm:w-[10%] bg-[#f4faeb] rounded-full p-2 shadow-2xs mr-2 hover:cursor-pointer" onClick={ ()=> {handleCopy(rm.strMeal , rm.idMeal) , setMsgDiv()} }>
-                            <Image src={share} alt="share" />
-                        </div>
+                        <div className="xl:w-[8%] mm:w-[10%] rounded-full p-2 shadow-2xl mr-2 hover:cursor-pointer" onClick={ ()=> {handleCopy(rm.strMeal , rm.idMeal) , setMsgDiv()} }>
+                            <Image src={share} alt="share" title="Share" />
+                        </div> 
                     </div>
                 </div>
                 ))}
@@ -226,18 +218,14 @@ const RecipeCards:React.FC<info> = ({setMsgDiv}) => {
                             </div>
 
                             <div className="w-[98%] flex justify-between mt-8 mb-0.5 ml-0.5">
-                                <div className="xl:w-[30%] mm:w-[42%] flex hover:cursor-pointer hover:bg-[#f2f1ff] rounded-[20px]" onClick={ ()=> {handleToRecipe(rm.strMeal , rm.idMeal)} }>
-                                    <div className="w-[70%] flex items-center ml-2">
-                                        <p className="text-[14px] font-Poppins">View Recipe</p>
-                                    </div>
+                                <div className="xl:w-[32%] mm:w-[42%] flex items-center px-2 hover:cursor-pointer hover:bg-[#f2f1ff] rounded-[20px]" onClick={ ()=> {handleToRecipe(rm.strMeal , rm.idMeal)} }>
+                                    <p className="text-[14px] font-Poppins">View Recipe</p>
 
-                                    <div className="w-[10%] flex items-center">
-                                        <Image src={next} alt="next page" />
-                                    </div>
+                                    <Image src={next} alt="next page" className="w-3.5 ml-2" />
                                 </div>
 
-                                <div className="xl:w-[8%] mm:w-[10%] bg-[#f4faeb] rounded-full p-2 shadow-2xs mr-2 hover:cursor-pointer" onClick={ ()=> {handleCopy(rm.strMeal , rm.idMeal) , setMsgDiv()} }>
-                                    <Image src={share} alt="share" />
+                                <div className="xl:w-[8%] mm:w-[10%] rounded-full p-2 shadow-2xl mr-2 hover:cursor-pointer" onClick={ ()=> {handleCopy(rm.strMeal , rm.idMeal) , setMsgDiv()} }>
+                                    <Image src={share} alt="share" title="Share" />
                                 </div>
                             </div>
                         </div>
