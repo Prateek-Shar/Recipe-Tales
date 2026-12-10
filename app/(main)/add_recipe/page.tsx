@@ -30,7 +30,6 @@ interface form_data {
 
 const Page = () =>  {
 
-
     const [count , setCount] = useState<number[]>([1]);
 
     const [ingCount , setIngCount] = useState<number[]>([1]);
@@ -46,7 +45,7 @@ const Page = () =>  {
     const [tagsPlaceholder , setTagsPlaceholder] = useState<string>("E.g., Italian, Dessert, Quick Meals, Vegan");
 
 
-    const [form , setForm] = useState<form_data>({
+    const defaultForm : form_data = {
         Author_name : "",
         Recipe_name : "",
         Recipe_short_desc : "",
@@ -55,7 +54,9 @@ const Page = () =>  {
         Servings : "",
         Blog : "",
         Tags : [""]
-    })
+    }
+
+    const [form , setForm] = useState<form_data>(defaultForm)
 
 
     const EnterRecipe = async(e:React.FormEvent) => {
@@ -167,7 +168,7 @@ const Page = () =>  {
         setInsCount([1]);
         setInstructions([""]);
 
-        setForm({...form});
+        setForm({...defaultForm});
 
         setBlogContentPlaceholder("Share the story behind your recipe, cooking tips, or any interesting anecdotes related to the dish.");
         setTagsPlaceholder("E.g., Italian, Dessert, Quick Meals, Vegan");

@@ -1,10 +1,13 @@
 import Recipe from "@/Schema/recipeDet";
 import Connect from "@/middleware/mongo_connect";
+import crypto from "crypto"
 
 
 export const POST = async(request: Request) => {
 
   try {
+
+    const UID = crypto.randomInt(1000 , 10000)
 
     await Connect();
 
@@ -25,7 +28,9 @@ export const POST = async(request: Request) => {
     }
     
 
-    await Recipe.create({ Author_name : Author_name,
+    await Recipe.create({ 
+    UID : UID,
+    Author_name : Author_name,
     Recipe_name : Recipe_name , 
     Recipe_short_desc :  Recipe_short_desc , 
     Tags : Tags , 

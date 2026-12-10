@@ -53,6 +53,10 @@ const CardsTwo = ({OnBack} : route) => {
         route.push("/all_recipe")
     }
 
+    const handleClickToRecipes = (value : string | null) => {
+        route.push(`/recipe/${value}`)
+    }
+
     // const handleClickToBack = () => {
     //     route.push("/blogs")
     // }
@@ -83,7 +87,7 @@ const CardsTwo = ({OnBack} : route) => {
                             </div>
                             
                             <div className="w-full pl-2 mt-5">
-                                <p className="font-Poppins xl:text-2xl mm:text-[17px]">{recipeDetails[3].Recipe_name}</p>
+                                <p className="font-Poppins xl:text-2xl mm:text-[17px]" onClick={ ()=>{handleClickToRecipes(recipeDetails[3].Recipe_name)} }>{recipeDetails[3].Recipe_name}</p>
                             </div>
 
                             <div className="w-full pl-2  mt-5">
@@ -137,7 +141,7 @@ const CardsTwo = ({OnBack} : route) => {
                                 </div>
                                 
                                 <div className="w-full pl-2 mt-5">
-                                    <p className="font-Poppins xl:text-2xl mm:text-[17px]">{recipeDetails[4].Recipe_name}</p>
+                                    <p className="font-Poppins xl:text-2xl mm:text-[17px]" onClick={ ()=>{handleClickToRecipes(recipeDetails[4].Recipe_name)} }>{recipeDetails[4].Recipe_name}</p>
                                 </div>
 
                                 <div className="w-full pl-2  mt-5">
@@ -192,7 +196,7 @@ const CardsTwo = ({OnBack} : route) => {
                                 </div>
                                 
                                 <div className="w-full pl-2  mt-5">
-                                    <p className="font-Poppins xl:text-2xl mm:text-[17px]">{recipeDetails[5].Recipe_name}</p>
+                                    <p className="font-Poppins xl:text-2xl mm:text-[17px]" onClick={ ()=>{handleClickToRecipes(recipeDetails[5].Recipe_name)} }>{recipeDetails[5].Recipe_name}</p>
                                 </div>
 
                                 <div className="w-full pl-2  mt-5">
