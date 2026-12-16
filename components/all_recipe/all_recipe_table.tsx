@@ -9,7 +9,7 @@ interface MealDet {
     Recipe_name : string,
     Tags : string[],
     Author_name : string,
-    _id : string
+    UID : number
 }
 
 const all_recipe_table = () => {
@@ -46,8 +46,8 @@ const all_recipe_table = () => {
         setShowStats(true);
     }
 
-    const renderRecipe = (value : string) => {
-        route.push(`/blog_recipe/blog_recipes?Meal_name=${value}`)
+    const renderRecipe = (value : string , id : number) => {
+        route.push(`/blog_recipe/${value}?recipe_id=${id}`)
     }   
 
 
@@ -55,7 +55,11 @@ const all_recipe_table = () => {
         recipe_Det(currentPage)
     } , [currentPage])
 
-
+    // useEffect(() => {
+    //     mealDet.map((rd) => {
+    //         console.log("UID " , rd.UID)
+    //     })
+    // })
 
     return (
         <>
@@ -86,8 +90,8 @@ const all_recipe_table = () => {
                     {mealDet.map((md , index) => { 
                         return (
                             <tbody key={index}>
-                                <tr key={md._id} className="flex nth-last-[]:border-b-0 justify-between items-center">
-                                    <td className="xl:w-[30%] mm:w-[40%] font-Poppins p-4 hover:cursor-pointer text-center" onClick={ () => {renderRecipe(md.Recipe_name)} }>{md.Recipe_name || "NA"}</td>
+                                <tr key={md.UID} className="flex nth-last-[]:border-b-0 justify-between items-center">
+                                    <td className="xl:w-[30%] mm:w-[40%] font-Poppins p-4 hover:cursor-pointer text-center" onClick={ () => {renderRecipe(md.Recipe_name , md.UID)} }>{md.Recipe_name || "NA"}</td>
 
                                     <td className=" xl:w-[30%] mm:w-[40%] font-Poppins p-4 text-center"> {md.Tags.join(" , ")} </td>
                                     

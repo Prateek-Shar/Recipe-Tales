@@ -7,16 +7,16 @@ export const GET = async(req : Request) => {
     try {
         await Connect();    
         const { searchParams } = new URL(req.url);
-        const meal_name = searchParams.get("recipe_name");
+        const meal_id = searchParams.get("id");
 
 
-        if(!meal_name) {
-            return new Response(JSON.stringify({msg : "Meal not recieved from frontend"}) , {status : 404})
+        if(!meal_id) {
+            return new Response(JSON.stringify({msg : "Meal id not recieved from frontend"}) , {status : 404})
         }
         
         try {
 
-            const details = await Recipe.findOne({"Recipe_name" : meal_name}).select("-_id -Recipe_short_desc -__v")
+            const details = await Recipe.findOne({"UID" : meal_id}).select("-Recipe_short_desc -__v")
 
             if(!details) {
                 return new Response(JSON.stringify({msg : "No such meal found in DB"}) , {status : 404})

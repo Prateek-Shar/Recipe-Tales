@@ -1,6 +1,6 @@
 "use client"
 
-import { useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import ut from "@/public/Images/utensils.png"
@@ -13,6 +13,7 @@ import { Skeleton } from "antd";
 
 interface Meal_det {
     Author_name : string,
+    Recipe_name : string,
     Tags : string[],
     Blog : string,
     Prep_Time : string,
@@ -30,12 +31,11 @@ const blog_recipes = () => {
     const [mealDet , setMealDet] = useState<Meal_det | null>(null)
     const search_para = useSearchParams()
 
-    const Meal_name = search_para.get("Meal_name")
-    Meal_name?.trim()
+    const Meal_id = search_para.get("recipe_id")
 
     const get_recipe_det = async() => {
 
-        const res = await fetch(`/api/get_user_recipe?recipe_name=${Meal_name}` , {
+        const res = await fetch(`/api/get_user_recipe?id=${Meal_id}` , {
             method : "get",
         })
 
@@ -50,6 +50,9 @@ const blog_recipes = () => {
         setShowStats(true)
     }
 
+    // const params = useParams<{slug : string}>()
+    // console.log("slug data" , params.slug)
+
 
     useEffect(() => {
         get_recipe_det()
@@ -62,7 +65,7 @@ const blog_recipes = () => {
             <div className="w-full flex flex-col justify-center items-center">
 
                 {showStats && (
-                    <p className="font-Capra xl:text-4xl mm:text-2xl mt-15 text-center">{Meal_name}</p>
+                    <p className="font-Capra xl:text-4xl mm:text-2xl mt-15 text-center">{mealDet?.Recipe_name}</p>
                 )}
                 
                 {showSkeleton && (
@@ -132,37 +135,33 @@ const blog_recipes = () => {
                             <p className="font-Mogra text-3xl pt-2">Other Details</p>
                         </div>
 
-                        <div className="flex xl:flex-row mm:flex-col mt-8">
-                            <div className="xl:w-[20%] mm:w-[90%] flex p-2">
+                        <div className="xl:w-[60%] mm:w-[80%] justify-between flex xl:flex-row mm:flex-col mt-8">
+                            <div className="flex p-2">
                                 <p className="font-Capra xl:text-2xl mm:text-[18px] text-stone-800">Prep Time : </p>
                                 <p className="font-Poppins xl:text-[22px] mm:text-[18px] pl-2"> {mealDet?.Prep_Time || "NA"} mins</p>
                             </div>
 
-                            <div className="xl:w-[20%] mm:w-[90%] flex p-2">
+                            <div className="flex p-2">
                                 <p className="font-Capra xl:text-2xl mm:text-[18px] text-stone-800">Cook Time - </p>
                                 <p className="font-Poppins xl:text-[22px] mm:text-[18px] pl-2">{mealDet?.Cook_Time || "NA"} mins</p>
                             </div>
 
-                            <div className="xl:w-[20%] mm:w-[90%] flex p-2">
+                            <div className="flex p-2">
                                 <p className="font-Capra xl:text-2xl mm:text-[18px] text-stone-800">Servings - </p>
                                 <p className="font-Poppins xl:text-[22px] mm:text-[18px] pl-2">{mealDet?.Servings}</p>
                             </div>
                         </div>
 
-                        <div className="flex">
-                            <div className="xl:w-[20%] mm:w-[90%] flex p-2">
-                                <p className="font-Capra xl:text-2xl mm:text-[18px] text-stone-800">Tags - </p>
-                                {mealDet?.Tags.map((tg , idx) => (
-                                    <p key={idx} className="font-Poppins xl:text-[22px] mm:text-[18px] pl-2">{tg}</p>
-                                ))} 
-                            </div>
+                        <div className="flex p-2">
+                            <p className="font-Capra xl:text-2xl mm:text-[18px] text-stone-800">Tags - </p>
+                            {mealDet?.Tags.map((tg , idx) => (
+                                <p key={idx} className="font-Poppins xl:text-[22px] mm:text-[18px] pl-2">{tg}</p>
+                            ))} 
                         </div>
 
-                        <div className="flex">
-                            <div className="xl:w-[20%] mm:w-[90%] flex p-2">
-                                <p className="font-Capra xl:text-2xl mm:text-[18px] text-stone-800">Recipe Of - </p>
-                                <p className="font-Poppins xl:text-[22px] mm:text-[18px] pl-2">{mealDet?.Author_name}</p>
-                            </div>
+                        <div className="flex p-2">
+                            <p className="font-Capra xl:text-2xl mm:text-[18px] text-stone-800">Recipe Of - </p>
+                            <p className="font-Poppins xl:text-[22px] mm:text-[18px] pl-2">{mealDet?.Author_name}</p>
                         </div>
                     </div>
                 )}

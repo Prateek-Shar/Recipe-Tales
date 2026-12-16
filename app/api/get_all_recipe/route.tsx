@@ -18,7 +18,7 @@ export const GET = async(req : Request) => {
         console.log("Skip value " , skip_doc)
         console.log("Page No. " , page)
 
-        const details = await Recipe.find().select("Recipe_name Tags Author_name _id").skip(skip_doc).limit(limit)
+        const details = await Recipe.find().select("Recipe_name Tags Author_name UID").skip(skip_doc).limit(limit)
         const total_count = await Recipe.find().countDocuments()
 
         if(!details) {
