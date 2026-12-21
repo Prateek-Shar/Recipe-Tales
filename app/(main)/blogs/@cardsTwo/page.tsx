@@ -14,7 +14,7 @@ import { useRouter } from "next/navigation";
 interface ing_det {
     Recipe_short_desc : string | null,
     Recipe_name : string | null,
-    _id : string | null,
+    UID : number | null,
     Author_name : string | null,
     Cook_Time : number | null
 }
@@ -53,13 +53,9 @@ const CardsTwo = ({OnBack} : route) => {
         route.push("/all_recipe")
     }
 
-    const handleClickToRecipes = (value : string | null) => {
-        route.push(`/recipe/${value}`)
+    const handleClickToRecipes = (recipe_name : string | null , id : number | null) => {
+        route.push(`/blog_recipe/${recipe_name}?recipe_id=${id}`)
     }
-
-    // const handleClickToBack = () => {
-    //     route.push("/blogs")
-    // }
 
     useEffect(() => {
         handleAPI()
@@ -86,33 +82,19 @@ const CardsTwo = ({OnBack} : route) => {
                                 <div className="w-full h-full bg-center bg-cover rounded-t-2xl" style={{backgroundImage : "url('/Images/no_img.jpg')"}} />
                             </div>
                             
-                            <div className="w-full pl-2 mt-5">
-                                <p className="font-Poppins xl:text-2xl mm:text-[17px]" onClick={ ()=>{handleClickToRecipes(recipeDetails[3].Recipe_name)} }>{recipeDetails[3].Recipe_name}</p>
-                            </div>
+                            <p className="font-Poppins xl:text-2xl mm:text-[17px] hover:cursor-pointer px-3 my-3" onClick={ ()=>{handleClickToRecipes(recipeDetails[3].Recipe_name , recipeDetails[3].UID)} }>{recipeDetails[3].Recipe_name}</p>
 
-                            <div className="w-full pl-2  mt-5">
-                                <p className="font-Poppins text-[#a2706a] xl:text-[16px] mm:text-[14px]">{recipeDetails[3].Recipe_short_desc}</p>
-                            </div>
-
-                            <div className="w-full xl:mt-6 xl:mb-4 mm:my-5 flex">
-                                <div className="w-[45%] flex ml-2">
-                                    <div className="xl:w-[13%] mm:w-[18%] flex items-center">
-                                        <Image src={person} alt="person" />
-                                    </div>
-
-                                    <div className="w-full">
-                                        <p className="font-Poppins text-[#a2706a] text-[14px] pl-2">{recipeDetails[3].Author_name}</p>
-                                    </div>
+                            <p className="font-Poppins text-[#a2706a] xl:text-[16px] mm:text-[14px] px-3">{recipeDetails[3].Recipe_short_desc}</p>
+        
+                            <div className="xl:mt-5 xl:mb-4 mm:my-5 flex">
+                                <div className="w-[45%] flex ml-2.5 items-center">
+                                    <Image src={person} alt="person" className="w-4"/>
+                                    <p className="font-Poppins text-[#a2706a] text-[14px] pl-1">{recipeDetails[3].Author_name}</p>
                                 </div>
 
-                                <div className="w-[45%] flex items-center ml-8">
-                                    <div className="xl:w-[8%] mm:w-[10%]">
-                                        <Image src={clock} alt="person" />
-                                    </div>
-
-                                    <div className="w-full">
-                                        <p className="font-Poppins text-[#a2706a] text-[14px] pl-2">{recipeDetails[3].Cook_Time} min</p>
-                                    </div>
+                                <div className="w-[45%] flex items-center">
+                                    <Image src={clock} alt="person" className="w-4 p-0.5" />
+                                    <p className="font-Poppins text-[#a2706a] text-[14px] pl-1">{recipeDetails[3].Cook_Time} min</p>
                                 </div>
                             </div>
                         </div>
@@ -140,33 +122,19 @@ const CardsTwo = ({OnBack} : route) => {
                                     <div className="w-full h-full bg-cover bg-center rounded-t-2xl" style={{backgroundImage : "url('/Images/no_img.jpg')"}} />
                                 </div>
                                 
-                                <div className="w-full pl-2 mt-5">
-                                    <p className="font-Poppins xl:text-2xl mm:text-[17px]" onClick={ ()=>{handleClickToRecipes(recipeDetails[4].Recipe_name)} }>{recipeDetails[4].Recipe_name}</p>
-                                </div>
+                                <p className="font-Poppins xl:text-2xl mm:text-[17px] hover:cursor-pointer px-3 my-4" onClick={ ()=>{handleClickToRecipes(recipeDetails[4].Recipe_name, recipeDetails[4].UID)} }>{recipeDetails[4].Recipe_name}</p>
 
-                                <div className="w-full pl-2  mt-5">
-                                    <p className="font-Poppins text-[#a2706a] xl:text-[16px] mm:text-[14px]">{recipeDetails[4].Recipe_short_desc}</p>
-                                </div>
+                                <p className="font-Poppins text-[#a2706a] xl:text-[16px] mm:text-[14px] px-3.5">{recipeDetails[4].Recipe_short_desc}</p>
 
-                                <div className="w-full xl:my-4 mm:my-5 flex">
-                                    <div className="w-[45%] flex ml-2">
-                                        <div className="xl:w-[13%] mm:w-[18%] flex items-center">
-                                            <Image src={person} alt="person" />
-                                        </div>
-
-                                        <div className="w-full">
-                                            <p className="font-Poppins text-[#a2706a] text-[14px] pl-2">{recipeDetails[4].Author_name}</p>
-                                        </div>
+                                <div className="xl:my-5 mm:my-5 flex">
+                                    <div className="w-[45%] flex ml-3 items-center">
+                                        <Image src={person} alt="person" className="w-4.5"/>
+                                        <p className="font-Poppins text-[#a2706a] text-[14px] pl-2">{recipeDetails[4].Author_name}</p>
                                     </div>
 
-                                    <div className="w-[45%] flex items-center ml-8">
-                                        <div className="xl:w-[8%] mm:w-[10%]">
-                                            <Image src={clock} alt="person" />
-                                        </div>
-
-                                        <div className="w-full">
-                                            <p className="font-Poppins text-[#a2706a] text-[14px] pl-2">{recipeDetails[4].Cook_Time} min</p>
-                                        </div>
+                                    <div className="w-[45%] flex items-center">
+                                        <Image src={clock} alt="person" className="w-3.5" />
+                                        <p className="font-Poppins text-[#a2706a] text-[14px] pl-2">{recipeDetails[4].Cook_Time} min</p>
                                     </div>
                                 </div>
                             </div>
@@ -194,34 +162,20 @@ const CardsTwo = ({OnBack} : route) => {
                                 <div className="w-full xl:h-100 mm:h-70 flex">
                                     <div className="w-full h-full bg-cover bg-center rounded-t-2xl" style={{backgroundImage : "url('/Images/no_img.jpg')"}} />
                                 </div>
+                            
+                                <p className="font-Poppins xl:text-2xl mm:text-[17px] hover:cursor-pointer px-3 my-4" onClick={ ()=>{handleClickToRecipes(recipeDetails[5].Recipe_name, recipeDetails[5].UID)} }>{recipeDetails[5].Recipe_name}</p>
                                 
-                                <div className="w-full pl-2  mt-5">
-                                    <p className="font-Poppins xl:text-2xl mm:text-[17px]" onClick={ ()=>{handleClickToRecipes(recipeDetails[5].Recipe_name)} }>{recipeDetails[5].Recipe_name}</p>
-                                </div>
-
-                                <div className="w-full pl-2  mt-5">
-                                    <p className="font-Poppins text-[#a2706a] xl:text-[16px] mm:text-[14px]">{recipeDetails[5].Recipe_short_desc}</p>
-                                </div>
+                                <p className="font-Poppins text-[#a2706a] xl:text-[16px] mm:text-[14px] px-3.5">{recipeDetails[5].Recipe_short_desc}</p>
 
                                 <div className="w-full xl:my-4 mm:my-5 flex">
-                                    <div className="w-[45%] flex ml-2">
-                                        <div className="xl:w-[13%] mm:w-[18%] flex items-center">
-                                            <Image src={person} alt="person" />
-                                        </div>
-
-                                        <div className="w-full">
-                                            <p className="font-Poppins text-[#a2706a] text-[14px] pl-2">{recipeDetails[5].Author_name}</p>
-                                        </div>
+                                    <div className="w-[45%] flex ml-3">
+                                        <Image src={person} alt="person" className="w-5"/>
+                                        <p className="font-Poppins text-[#a2706a] text-[14px] pl-2">{recipeDetails[5].Author_name}</p>
                                     </div>
 
                                     <div className="w-[45%] flex items-center ml-8">
-                                        <div className="xl:w-[8%] mm:w-[10%]">
-                                            <Image src={clock} alt="person" />
-                                        </div>
-
-                                        <div className="w-full">
-                                            <p className="font-Poppins text-[#a2706a] text-[14px] pl-2">{recipeDetails[5].Cook_Time} min</p>
-                                        </div>
+                                        <Image src={clock} alt="person" className="w-4" />
+                                        <p className="font-Poppins text-[#a2706a] text-[14px] pl-2">{recipeDetails[5].Cook_Time} min</p>
                                     </div>
                                 </div>
                             </div>
