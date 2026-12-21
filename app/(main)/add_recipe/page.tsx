@@ -407,23 +407,16 @@ const Page = () =>  {
                 </div>
 
 
-                <div className="xl:w-[60%] mm:w-[90%] bg-white flex justify-between items-center mt-10 mb-10 py-4 px-4 border-2 border-[#e7e1da] sticky bottom-0 opacity-90 rounded-[10px]">
+                <div className="xl:w-[60%] mm:w-[90%] bg-white flex justify-between items-center my-10 py-4 px-4 border-2 border-[#e7e1da] sticky bottom-0 opacity-90 rounded-[10px]">
                     {successDiv && (
-                        <div className="xl:w-[24%] mm:w-[45%] flex justify-center">
-                            <p className="font-Poppins text-green-400 py-2 mm:text-[10px]">Data Entered Successfully !!</p>
-                        </div>
+                        <p className="font-Poppins text-green-400 py-2 mm:text-[10px]">Data Entered Successfully !!</p>
                     )}  
 
                     {errorDiv && (
-                        <div className="xl:w-[24%] mm:w-[45%] flex justify-center">
-                            <p className="font-Poppins text-red-600 py-2 xl:text-[16px] mm:text-[10px]">Something Went Wrong !!</p>
-                        </div>
+                        <p className="font-Poppins text-red-600 py-2 xl:text-[14px] mm:text-[10px]">Something Went Wrong !!</p>
                     )} 
 
-
-                    <div className="xl:w-[13%] mm:w-[20%] hover:cursor-context-menu bg-amber-600 xl:mr-10 mm:mr-0 rounded-[10px] ">
-                        <button type="submit" className="w-full py-2 font-Poppins hover:cursor-pointer xl:text-[16px] mm:text-[12px]">Publish</button>
-                    </div>
+                    <button type="submit" className="font-Poppins hover:cursor-pointer xl:text-[16px] mm:text-[12px] bg-amber-600 py-2 px-4 rounded-2xl">Publish</button>
                 </div>
 
             </form>
