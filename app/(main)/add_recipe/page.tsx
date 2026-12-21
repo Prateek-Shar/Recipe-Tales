@@ -34,6 +34,8 @@ const Page = () =>  {
 
     const [ingCount , setIngCount] = useState<number[]>([1]);
     const [insCount , setInsCount] = useState<number[]>([1]);
+
+    const [errMsg , setErrMsg] = useState<string>("")
  
     const [successDiv , setSuccessDiv] = useState(false)
     const [errorDiv , setErrorDiv] = useState(false)
@@ -58,7 +60,6 @@ const Page = () =>  {
 
     const [form , setForm] = useState<form_data>(defaultForm)
 
-
     const EnterRecipe = async(e:React.FormEvent) => {
         e.preventDefault()
 
@@ -77,20 +78,21 @@ const Page = () =>  {
                 body : JSON.stringify(form)
             })
 
+            const data = await res.json()
+
             if(!res.ok) {
                 console.log("Data Not Sent");
                 setErrorDiv(true)
+                setErrMsg(data.error || data.message)
 
                 setTimeout(() => {
                     setErrorDiv(false)
                 } , 3000)
 
                 reload();
-
                 return;
             }
 
-            const data = await res.json()
             // setForm(default_form)
             setSuccessDiv(true)
 
@@ -413,7 +415,7 @@ const Page = () =>  {
                     )}  
 
                     {errorDiv && (
-                        <p className="font-Poppins text-red-600 py-2 xl:text-[14px] mm:text-[10px]">Something Went Wrong !!</p>
+                        <p className="font-Poppins text-red-600 py-2 xl:text-[14px] mm:text-[10px]">{errMsg}</p>
                     )} 
 
                     <button type="submit" className="font-Poppins hover:cursor-pointer xl:text-[16px] mm:text-[12px] bg-amber-600 py-2 px-4 rounded-2xl">Publish</button>
