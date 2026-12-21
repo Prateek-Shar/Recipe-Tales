@@ -90,6 +90,7 @@ const Page = () =>  {
                 } , 3000)
 
                 reload();
+
                 return;
             }
 
@@ -98,7 +99,7 @@ const Page = () =>  {
 
             setTimeout(() => {
                 setSuccessDiv(false)
-            } , 3000)
+            } , 2000)
             
             reload();
         }
@@ -411,11 +412,11 @@ const Page = () =>  {
 
                 <div className="xl:w-[60%] mm:w-[90%] bg-white flex justify-between items-center my-10 py-4 px-4 border-2 border-[#e7e1da] sticky bottom-0 opacity-90 rounded-[10px]">
                     {successDiv && (
-                        <p className="font-Poppins text-green-400 py-2 mm:text-[10px]">Data Entered Successfully !!</p>
+                        <p className="font-Poppins text-green-400 py-2 xl:text-[14px] mm:text-[11px]">Data Entered Successfully !</p>
                     )}  
 
                     {errorDiv && (
-                        <p className="font-Poppins text-red-600 py-2 xl:text-[14px] mm:text-[10px]">{errMsg}</p>
+                        <p className="font-Poppins text-red-600 py-2 xl:text-[14px] mm:text-[11px]">{errMsg}</p>
                     )} 
 
                     <button type="submit" className="font-Poppins hover:cursor-pointer xl:text-[16px] mm:text-[12px] bg-amber-600 py-2 px-4 rounded-2xl">Publish</button>
