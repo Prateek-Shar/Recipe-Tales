@@ -230,7 +230,7 @@ const Recipe = () => {
                             className="object-cover"
                         />
                     ) : (
-                        <p className=''>Image Not Available</p>
+                        <p className="font-Capra">Image Not Available</p>
                     )}
                 </div>
             </div>
@@ -260,7 +260,7 @@ const Recipe = () => {
                             <p className="font-medium xl:text-[18px] mm:text-[14px] text-gray-700 flex justify-between">
                                 {item.ingredient}
                                 {item.measure && (
-                                <span className="text-gray-500 ml-2">{item.measure}</span>
+                                    <span className="text-gray-500 ml-2">{item.measure}</span>
                                 )}
                             </p>
                         </div>
@@ -295,7 +295,7 @@ const Recipe = () => {
                                     />
 
                                     <span className="ml-3">
-                                        {sentence.replace(/\d+|\./g, "").trim()}
+                                    {sentence.replace(/^\s*(?:step\s*\d+\s*[.:)-]?|\d+[.)](?!\d))\s*/i, "")}
                                     </span>
                                 </div>
                             ))}
